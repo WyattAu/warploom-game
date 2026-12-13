@@ -10,13 +10,16 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   # The estate-shared C++ gate matrix. This repo has no Vulkan sources, no
   # socket harness and no docs script, so those legs stay off; the examples
   # leg builds the default preset and is pointed at the drop binary.
   gates:
     name: "C++ gates (shared matrix)"
-    uses: WyattAu/engineering-standards/.github/workflows/cpp-kit.yml@main
+    uses: WyattAu/engineering-standards/.github/workflows/cpp-kit.yml@kit-v1
     with:
       tier: full
       format_paths: "src"
